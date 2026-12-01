@@ -12,8 +12,7 @@ import pandas as pd
 # from sklearn.preprocessing import StandardScaler
 import sys
 import os
-from sklearn.cluster import kmeans_plusplus
-from sklearn.datasets import make_blobs
+from sklearn.cluster import KMeans, kmeans_plusplus
 
 ROOT = os.path.abspath("..")
 
@@ -52,9 +51,9 @@ m = 2
 
 plt.figure(figsize=(7,5.5))
 
-plt.scatter(pc_scores.iloc[0:2][n-1], pc_scores.iloc[0:2][m-1], label='OLP1', c='blue')
-plt.scatter(pc_scores.iloc[2:6][n-1], pc_scores.iloc[2:6][m-1], label='OLP2', c='red')
-plt.scatter(pc_scores.iloc[6:8][n-1], pc_scores.iloc[6:8][m-1], label='OLP3', c='green')
+# plt.scatter(pc_scores.iloc[0:2][n-1], pc_scores.iloc[0:2][m-1], label='OLP1', c='blue')
+# plt.scatter(pc_scores.iloc[2:6][n-1], pc_scores.iloc[2:6][m-1], label='OLP2', c='red')
+# plt.scatter(pc_scores.iloc[6:8][n-1], pc_scores.iloc[6:8][m-1], label='OLP3', c='green')
 plt.scatter(pc_scores.iloc[8:9][n-1], pc_scores.iloc[8:9][m-1], label='OLP4', c='gold')
 plt.scatter(pc_scores.iloc[9:12][n-1], pc_scores.iloc[9:12][m-1], label='OLP5', c='cyan')
 plt.scatter(pc_scores.iloc[12:13][n-1], pc_scores.iloc[12:13][m-1], label='OLP6', c='magenta')
@@ -97,8 +96,8 @@ plt.show()
 #%%
 
 # Componentes principales a comparar:
-n = 3
-m = 4
+n = 1
+m = 2
 
 plt.figure(figsize=(7,5.5))
 
@@ -123,6 +122,56 @@ plt.grid()
 plt.legend(bbox_to_anchor=(1, 0.5), loc='center left')
 plt.tight_layout()
 plt.title('Objetos sin soporte - todos los elementos')
+#%%
+
+x=[]
+for i in range(16):
+  x.append(pc_scores.iloc[i][n-1])
+y=[]
+for i in range(16):
+  y.append(pc_scores.iloc[i][m-1])
+X=np.array([x,y]).T
+initial_centers, indices = kmeans_plusplus(X, n_clusters=6, random_state=0)
+# Run K-Means
+kmeans = KMeans(
+    n_clusters=6,
+    init=initial_centers,
+    n_init=1,
+    random_state=42
+)
+
+# Fit the model
+kmeans.fit(X)
+
+# Get cluster labels
+labels = kmeans.labels_
+# Plot observations, colored by cluster
+plt.grid()
+plt.scatter(
+    X[:, 0],
+    X[:, 1],
+    c=labels,
+    cmap='rainbow',
+    s=40
+)
+Y=[[0,1],[1,4],[4,5],[5,7],[7,10],[10,11],[11,13],[13,14],[14,16]]
+for i in range(9):
+  for j in range(Y[i][0],Y[i][1]):
+    plt.text(pc_scores.iloc[j][n-1]-0.3, pc_scores.iloc[j][m-1]-.5, 'OLP'+str(i+4), color='black')
+# plt.scatter(pc_scores.iloc[0:1][n-1], pc_scores.iloc[0:1][m-1], label='OLP4', c='gold')
+# plt.scatter(pc_scores.iloc[1:4][n-1], pc_scores.iloc[1:4][m-1], label='OLP5', c='cyan')
+# plt.scatter(pc_scores.iloc[4:5][n-1], pc_scores.iloc[4:5][m-1], label='OLP6', c='magenta')
+# plt.scatter(pc_scores.iloc[5:7][n-1], pc_scores.iloc[5:7][m-1], label='OLP7', c='lime')
+# plt.scatter(pc_scores.iloc[7:10][n-1], pc_scores.iloc[7:10][m-1], label='OLP8', c='gray')
+# plt.scatter(pc_scores.iloc[10:11][n-1], pc_scores.iloc[10:11][m-1], label='OLP9', c='purple')
+# plt.scatter(pc_scores.iloc[11:13][n-1], pc_scores.iloc[11:13][m-1], label='OLP10', c='orange')
+# plt.scatter(pc_scores.iloc[13:14][n-1], pc_scores.iloc[13:14][m-1], label='OLP11', c='brown')
+# plt.scatter(pc_scores.iloc[14:16][n-1], pc_scores.iloc[14:16][m-1], label='OLP12', c='pink')
+plt.xlabel('PC '+str(n))
+plt.ylabel('PC '+str(m))
+plt.title('Clusters de PC 1 vs PC 2')
+plt.savefig("clusters 1 vs 2.pdf", format="pdf", bbox_inches="tight")
+
 
 #%%
 
@@ -214,8 +263,4 @@ plt.legend(bbox_to_anchor=(1.05, 0.5), loc='center left')
 plt.tight_layout()
 plt.title('Objetos sin soporte - 3ra selección de elementos')
 
-#%%
-x=[]
-for i in range(len(24)):
-  
-centers_init, indices = kmeans_plusplus(X, n_clusters=6, random_state=0)
+
