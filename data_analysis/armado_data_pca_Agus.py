@@ -107,8 +107,8 @@ for i in range(len(elem)):
   I_elem[elem_name_sin3[i]] = I
 
 df_pca_sin3 = pd.DataFrame(I_elem, index=names[8:])
-df_pca_sin3.to_csv("df_pca_2nd_sel.csv", index=names[8:])
-
+df_pca_sin3.to_csv("df_pca_sin3.csv", index=names[8:])
+df_pca_sin3
 #%%
 
 # =============================================================================
@@ -140,7 +140,6 @@ for i in range(len(elem)):
 
 df_pca_sin3_v2 = pd.DataFrame(I_elem, index=names[8:])
 
-
 #%%
 
 # =============================================================================
@@ -171,3 +170,4 @@ for i in range(len(elem)):
   I_elem[elem_name_sin3_v3[i]] = I
 
 df_pca_sin3_v3 = pd.DataFrame(I_elem, index=names[8:])
+# %%
