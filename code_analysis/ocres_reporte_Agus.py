@@ -15,6 +15,7 @@ import os
 from sklearn.cluster import KMeans
 from sklearn.datasets import make_blobs
 from sklearn.cluster import SpectralClustering
+from matplotlib.patches import Ellipse
 
 ROOT = os.path.abspath("..")
 
@@ -127,28 +128,74 @@ spectral = SpectralClustering(n_clusters=6, random_state=0, gamma=0.1)
 labels = spectral.fit_predict(X)
 
 # Ploteamos los clusters
-plt.figure(figsize=(10, 10))
+fig, ax = plt.subplots(figsize=(10, 10))
 
-plt.scatter(
+ax.scatter(
     X[:, 0],
     X[:, 1],
     c=labels,
     cmap='gist_rainbow',
-    s=100,
+    s=200,
     alpha=.5
 )
 for i in range(len(elem_name)):
-  plt.scatter(eigvec[i][n-1], eigvec[i][m-1], color='black')
-  plt.text(eigvec[i][n-1]-0.3, eigvec[i][m-1]+0.1, elem_name[i], color='black')
+  ax.scatter(eigvec[i][n-1], eigvec[i][m-1], color='black')
+  ax.text(eigvec[i][n-1]-0.3, eigvec[i][m-1]+0.1, elem_name[i], color='black')
 for i in range(12):
    for j in range(Y[i][0],Y[i][1]):
-    plt.text(pc_scores.iloc[j][n-1], pc_scores.iloc[j][m-1], str(i+1), color='black',ha='center',   va='center')
-plt.xlabel('PC '+str(n))
-plt.xlabel('PC 1')
-plt.ylabel('PC 2')
-plt.grid()
-plt.title('Análisis de Clusters para todos los objetos')
-plt.savefig("clusters 1 vs 2 todos.pdf", format="pdf", bbox_inches="tight")
+    ax.text(pc_scores.iloc[j][n-1], pc_scores.iloc[j][m-1], str(i+1), color='black',ha='center',   va='center', fontweight='bold')
+for cluster in np.unique(labels):
+
+    # Select points belonging to this cluster
+    points = X[labels == cluster]
+
+    # Plot points
+    ax.scatter(
+        points[:, 0],
+        points[:, 1],
+        label=f'Cluster {cluster}'
+    )
+
+    # Calculate cluster center
+    center = points.mean(axis=0)
+
+    # Calculate covariance matrix
+    cov = np.cov(points, rowvar=False)
+
+    # Eigenvalues and eigenvectors
+    eigenvalues, eigenvectors = np.linalg.eigh(cov)
+
+    # Sort eigenvalues
+    order = eigenvalues.argsort()[::-1]
+    eigenvalues = eigenvalues[order]
+    eigenvectors = eigenvectors[:, order]
+
+    # Ellipse orientation
+    angle = np.degrees(np.arctan2(
+        eigenvectors[1, 0],
+        eigenvectors[0, 0]
+    ))
+
+    # Ellipse dimensions (approximately 95% coverage)
+    width, height = 2 * 2.447 * np.sqrt(eigenvalues)
+
+    ellipse = Ellipse(
+        xy=center,
+        width=width,
+        height=height,
+        angle=angle,
+        edgecolor='black',
+        facecolor='none',
+        linewidth=2
+    )
+
+    ax.add_patch(ellipse)
+ax.xlabel('PC '+str(n))
+ax.xlabel('PC 1')
+ax.ylabel('PC 2')
+ax.grid()
+ax.title('Análisis de Clusters para todos los objetos')
+ax.savefig("clusters 1 vs 2 todos.pdf", format="pdf", bbox_inches="tight")
 plt.show()
 
 #%%
