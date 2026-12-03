@@ -163,3 +163,65 @@ for i in range(len(elem)):
   I_elem[elem_name_sin3_v3[i]] = I
 
 df_pca_sin3_v3 = pd.DataFrame(I_elem, index=names[8:])
+
+#%%
+
+# =============================================================================
+#       ARMADO DATAFRAME PARA PCA - Con As, Zr, Rb
+# =============================================================================
+
+# Todos TODOS los elementos encontrados 
+elem_v4 = [Fe, Ca, Ti, Cu, Zn, Sr, Mn, K, As, Zr, Rb]
+elem_name_sin3_v4 = ['Fe', 'Ca', 'Ti', 'Cu', 'Zn', 'Sr', 'Mn', 'K', 'As', 'Zr', 'Rb']
+
+# Seleccionamos las lineas
+I_elem = {}
+
+for i in range(len(elem_v4)):
+  I = []
+
+  for j in names[8:]:
+
+    # Busco el rodio para normalizar
+    X_Rh, Y_Rh = select_element2(data[j], Rh)
+
+    # Selecciono las coordenadas del pico del elemento buscado
+    X, Y = select_element2(data[j], elem_v4[i])
+    # Guardo la inensidad normalizada
+    I.append(Y/Y_Rh)
+
+  # Añado las intensidades al diccionario, con clave símbolo del elemento
+  I_elem[elem_name_sin3_v4[i]] = I
+
+df_pca_sin3_v4 = pd.DataFrame(I_elem, index=names[8:])
+
+#%%
+
+# =============================================================================
+#       ARMADO DATAFRAME PARA PCA - Con As, Rb
+# =============================================================================
+
+# Todos TODOS los elementos encontrados 
+elem_v5 = [Fe, Ca, Ti, Cu, Zn, Sr, Mn, K, As, Rb]
+elem_name_sin3_v5 = ['Fe', 'Ca', 'Ti', 'Cu', 'Zn', 'Sr', 'Mn', 'K', 'As', 'Rb']
+
+# Seleccionamos las lineas
+I_elem = {}
+
+for i in range(len(elem_v5)):
+  I = []
+
+  for j in names[8:]:
+
+    # Busco el rodio para normalizar
+    X_Rh, Y_Rh = select_element2(data[j], Rh)
+
+    # Selecciono las coordenadas del pico del elemento buscado
+    X, Y = select_element2(data[j], elem_v5[i])
+    # Guardo la inensidad normalizada
+    I.append(Y/Y_Rh)
+
+  # Añado las intensidades al diccionario, con clave símbolo del elemento
+  I_elem[elem_name_sin3_v5[i]] = I
+
+df_pca_sin3_v5 = pd.DataFrame(I_elem, index=names[8:])

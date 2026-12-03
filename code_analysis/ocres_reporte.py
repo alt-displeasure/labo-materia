@@ -90,8 +90,8 @@ plt.show()
 #%%
 
 # Componentes principales a comparar:
-n = 3
-m = 4
+n = 2
+m = 3
 
 plt.figure(figsize=(7,5.5))
 
@@ -206,3 +206,93 @@ plt.grid()
 plt.legend(bbox_to_anchor=(1.05, 0.5), loc='center left')
 plt.tight_layout()
 plt.title('Objetos sin soporte - 3ra selección de elementos')
+
+#%%
+
+# =============================================================================
+#       ANÁLISIS PCA - Con As, Rb, Zr
+# =============================================================================
+
+eigval, eigvec, pc_scores, cumulative_exp_var = PCA(reducido.df_pca_sin3_v4, reducido.elem_name_sin3_v4)
+
+#%%
+### ------------ Veamos la varianza acumulada
+
+plt.plot(np.array(range(len(reducido.elem_name_sin3_v4)))+1, cumulative_exp_var, marker='*',color='red', ls=':')
+plt.grid()
+plt.title('Var explicada acumulada')
+plt.show()
+
+#%%
+
+# Componentes principales a comparar:
+n = 3
+m = 4
+
+
+plt.scatter(pc_scores.iloc[0:1][n-1], pc_scores.iloc[0:1][m-1], label='OLP4', c='gold')
+plt.scatter(pc_scores.iloc[1:4][n-1], pc_scores.iloc[1:4][m-1], label='OLP5', c='cyan')
+plt.scatter(pc_scores.iloc[4:5][n-1], pc_scores.iloc[4:5][m-1], label='OLP6', c='magenta')
+plt.scatter(pc_scores.iloc[5:7][n-1], pc_scores.iloc[5:7][m-1], label='OLP7', c='lime')
+plt.scatter(pc_scores.iloc[7:10][n-1], pc_scores.iloc[7:10][m-1], label='OLP8', c='gray')
+plt.scatter(pc_scores.iloc[10:11][n-1], pc_scores.iloc[10:11][m-1], label='OLP9', c='purple')
+plt.scatter(pc_scores.iloc[11:13][n-1], pc_scores.iloc[11:13][m-1], label='OLP10', c='orange')
+plt.scatter(pc_scores.iloc[13:14][n-1], pc_scores.iloc[13:14][m-1], label='OLP11', c='brown')
+plt.scatter(pc_scores.iloc[14:16][n-1], pc_scores.iloc[14:16][m-1], label='OLP12', c='pink')
+
+
+for i in range(len(reducido.elem_name_sin3_v4)):
+  plt.scatter(eigvec[i][n-1], eigvec[i][m-1], color='black')
+  plt.text(eigvec[i][n-1]-0.5, eigvec[i][m-1], reducido.elem_name_sin3_v4[i], color='black')
+
+plt.xlabel('PC '+str(n))
+plt.ylabel('PC '+str(m))
+plt.grid()
+plt.legend(bbox_to_anchor=(1.05, 0.5), loc='center left')
+plt.tight_layout()
+plt.title('Objetos sin soporte - 4ta selección de elementos')
+
+#%%
+
+# =============================================================================
+#       ANÁLISIS PCA - Con As, Rb
+# =============================================================================
+
+eigval, eigvec, pc_scores, cumulative_exp_var = PCA(reducido.df_pca_sin3_v5, reducido.elem_name_sin3_v5)
+
+#%%
+### ------------ Veamos la varianza acumulada
+
+plt.plot(np.array(range(len(reducido.elem_name_sin3_v5)))+1, cumulative_exp_var, marker='*',color='red', ls=':')
+plt.grid()
+plt.title('Var explicada acumulada')
+plt.show()
+
+#%%
+
+# Componentes principales a comparar:
+n = 2
+m = 3
+
+
+plt.scatter(pc_scores.iloc[0:1][n-1], pc_scores.iloc[0:1][m-1], label='OLP4', c='gold')
+plt.scatter(pc_scores.iloc[1:4][n-1], pc_scores.iloc[1:4][m-1], label='OLP5', c='cyan')
+plt.scatter(pc_scores.iloc[4:5][n-1], pc_scores.iloc[4:5][m-1], label='OLP6', c='magenta')
+plt.scatter(pc_scores.iloc[5:7][n-1], pc_scores.iloc[5:7][m-1], label='OLP7', c='lime')
+plt.scatter(pc_scores.iloc[7:10][n-1], pc_scores.iloc[7:10][m-1], label='OLP8', c='gray')
+plt.scatter(pc_scores.iloc[10:11][n-1], pc_scores.iloc[10:11][m-1], label='OLP9', c='purple')
+plt.scatter(pc_scores.iloc[11:13][n-1], pc_scores.iloc[11:13][m-1], label='OLP10', c='orange')
+plt.scatter(pc_scores.iloc[13:14][n-1], pc_scores.iloc[13:14][m-1], label='OLP11', c='brown')
+plt.scatter(pc_scores.iloc[14:16][n-1], pc_scores.iloc[14:16][m-1], label='OLP12', c='pink')
+
+
+for i in range(len(reducido.elem_name_sin3_v5)):
+  plt.scatter(eigvec[i][n-1], eigvec[i][m-1], color='black')
+  plt.text(eigvec[i][n-1]-0.5, eigvec[i][m-1], reducido.elem_name_sin3_v5[i], color='black')
+
+plt.xlabel('PC '+str(n))
+plt.ylabel('PC '+str(m))
+plt.grid()
+plt.legend(bbox_to_anchor=(1.05, 0.5), loc='center left')
+plt.tight_layout()
+plt.title('Objetos sin soporte - 5ta selección de elementos - sin Zr')
