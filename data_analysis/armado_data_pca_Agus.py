@@ -171,3 +171,35 @@ for i in range(len(elem)):
 
 df_pca_sin3_v3 = pd.DataFrame(I_elem, index=names[8:])
 # %%
+#%%
+
+# =============================================================================
+#       ARMADO DATAFRAME PARA PCA - cuarta selección de elementos
+# =============================================================================
+    
+# Todos los elementos encontrados 
+elem = [Fe, Ca, Ti, Cu, Zn, Sr, Mn, Zr, Rb, K, As]
+elem_name_sin3_v4 = ['Fe', 'Ca', 'Ti', 'Cu', 'Zn', 'Sr', 'Mn', 'Zr', 'Rb', 'K', 'As']
+
+# Seleccionamos las lineas
+I_elem = {}
+
+for i in range(len(elem)):
+  I = []
+
+  for j in names[8:]:
+
+    # Busco el rodio para normalizar
+    X_Rh, Y_Rh = func.select_element2(data[j], Rh)
+
+    # Selecciono las coordenadas del pico del elemento buscado
+    X, Y = func.select_element2(data[j], elem[i])
+    # Guardo la inensidad normalizada
+    I.append(Y/Y_Rh)
+
+  # Añado las intensidades al diccionario, con clave símbolo del elemento
+  I_elem[elem_name_sin3_v4[i]] = I
+
+df_pca_sin3_v4 = pd.DataFrame(I_elem, index=names[8:])
+df_pca_sin3_v4.to_csv("df_pca_sin3_v4.csv", index=names[8:])
+# %%

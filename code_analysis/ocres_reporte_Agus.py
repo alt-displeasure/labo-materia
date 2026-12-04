@@ -445,7 +445,93 @@ plt.tight_layout()
 plt.title('Objetos sin soporte - 3ra selección de elementos')
 
 #%%
+#%%
+
+# =============================================================================
+#       ANÁLISIS PCA - Sin los objetos con soporte - Cuarta selección de elementos
+# =============================================================================
+df_pca_sin3_v4=pd.read_csv('../data_analysis/data_PCA/df_pca_sin3_v4.csv', index_col=0)
+eigval, eigvec, pc_scores, cumulative_exp_var = func.PCA(df_pca_sin3_v4, reducido.elem_name_sin3_v4)
+
+#%%
+### ------------ Veamos la varianza acumulada
+
+plt.plot(np.array(range(len(reducido.elem_name_sin3_v4)))+1, cumulative_exp_var, marker='*',color='red', ls=':')
+plt.grid()
+plt.title('Var explicada acumulada')
+plt.show()
+
+
+#%%
+
+# Componentes principales a comparar:
+n = 2
+m = 3
+
+plt.figure(figsize=(7,5.5))
+
+plt.scatter(pc_scores.iloc[0:1][n-1], pc_scores.iloc[0:1][m-1], label='OLP4', c='gold')
+plt.scatter(pc_scores.iloc[1:4][n-1], pc_scores.iloc[1:4][m-1], label='OLP5', c='cyan')
+plt.scatter(pc_scores.iloc[4:5][n-1], pc_scores.iloc[4:5][m-1], label='OLP6', c='magenta')
+plt.scatter(pc_scores.iloc[5:7][n-1], pc_scores.iloc[5:7][m-1], label='OLP7', c='lime')
+plt.scatter(pc_scores.iloc[7:10][n-1], pc_scores.iloc[7:10][m-1], label='OLP8', c='gray')
+plt.scatter(pc_scores.iloc[10:11][n-1], pc_scores.iloc[10:11][m-1], label='OLP9', c='purple')
+plt.scatter(pc_scores.iloc[11:13][n-1], pc_scores.iloc[11:13][m-1], label='OLP10', c='orange')
+plt.scatter(pc_scores.iloc[13:14][n-1], pc_scores.iloc[13:14][m-1], label='OLP11', c='brown')
+plt.scatter(pc_scores.iloc[14:16][n-1], pc_scores.iloc[14:16][m-1], label='OLP12', c='pink')
+
+
+for i in range(len(reducido.elem_name_sin3_v4)):
+  plt.scatter(eigvec[i][n-1], eigvec[i][m-1], color='black')
+  plt.text(eigvec[i][n-1]-0.4, eigvec[i][m-1], reducido.elem_name_sin3_v4[i], color='black')
+
+plt.xlabel('PC '+str(n))
+plt.ylabel('PC '+str(m))
+plt.grid()
+plt.legend(bbox_to_anchor=(1, 0.5), loc='center left')
+plt.tight_layout()
+plt.title('Objetos sin soporte - todos los elementos')
+#%%
+# =============================================================================
+#       ANÁLISIS PCA - Sin los objetos con soporte - Clusters
+# =============================================================================
+#Armamos la lista de datos
+Y=[[0,1],[1,4],[4,5],[5,7],[7,10],[10,11],[11,13],[13,14],[14,16]]
 x=[]
-for i in range(len(24)):
-  
-centers_init, indices = kmeans_plusplus(X, n_clusters=6, random_state=0)
+y=[]
+for i in range(9):
+  for j in range(Y[i][0],Y[i][1]):
+    x.append(pc_scores.iloc[j][n-1])
+    y.append(pc_scores.iloc[j][m-1])
+X=np.array([x,y]).T
+
+
+# Ahora usamos spectral clustering
+spectral = SpectralClustering(n_clusters=5, gamma=0.5)
+
+labels = spectral.fit_predict(X)
+
+# Ploteamos los clusters
+plt.figure(figsize=(10, 10))
+
+plt.scatter(
+    X[:, 0],
+    X[:, 1],
+    c=labels,
+    cmap='Set1',
+    s=200,
+    alpha=0.5
+)
+for i in range(9):
+   for j in range(Y[i][0],Y[i][1]):
+    plt.text(pc_scores.iloc[j][n-1], pc_scores.iloc[j][m-1], str(i+4), color='black',ha='center',   va='center', fontweight='bold')
+for i in range(len(reducido.elem_name_sin3_v4)):
+  plt.scatter(eigvec[i][n-1], eigvec[i][m-1], color='black')
+  plt.text(eigvec[i][n-1]-0.4, eigvec[i][m-1], reducido.elem_name_sin3_v4[i], color='black')
+plt.xlabel('PC '+str(n))
+plt.ylabel('PC '+str(m))
+plt.grid()
+plt.title('Análisis de Clusters para objetos sin soporte')
+plt.savefig("clusters" +str(n)+ " vs "+str(m)+" sin soporte.pdf", format="pdf", bbox_inches="tight")
+plt.show()
+# %%
