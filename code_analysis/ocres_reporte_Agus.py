@@ -465,8 +465,8 @@ plt.show()
 #%%
 
 # Componentes principales a comparar:
-n = 2
-m = 3
+n = 3
+m = 4
 
 plt.figure(figsize=(7,5.5))
 
@@ -507,7 +507,7 @@ X=np.array([x,y]).T
 
 
 # Ahora usamos spectral clustering
-spectral = SpectralClustering(n_clusters=5, gamma=0.5)
+spectral = SpectralClustering(n_clusters=7, gamma=0.5)
 
 labels = spectral.fit_predict(X)
 
